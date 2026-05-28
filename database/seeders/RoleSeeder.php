@@ -2,9 +2,10 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 use App\Models\User;
 
 class RoleSeeder extends Seeder
@@ -14,32 +15,36 @@ class RoleSeeder extends Seeder
      */
     public function run(): void
     {
-        // Buat roles
-        Role::create(['name' => 'admin']);
-        Role::create(['name' => 'editor']);
-        Role::create(['name' => 'guest']);
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+
+        foreach (['admin', 'editor', 'guest'] as $role) {
+            Role::firstOrCreate(['name' => $role]);
+        }
 
         // Buat user admin
-        $admin = User::create([
-            'name' => 'Admin',
+        $admin = User::updateOrCreate([
             'email' => 'admin@mail.com',
-            'password' => bcrypt('password'),
+        ], [
+            'name' => 'Admin',
+            'password' => Hash::make('password'),
         ]);
         $admin->assignRole('admin');
 
         // Buat user editor
-        $editor = User::create([
-            'name' => 'Editor',
+        $editor = User::updateOrCreate([
             'email' => 'editor@mail.com',
-            'password' => bcrypt('password'),
+        ], [
+            'name' => 'Editor',
+            'password' => Hash::make('password'),
         ]);
         $editor->assignRole('editor');
 
         // Buat user guest
-        $guest = User::create([
-            'name' => 'Guest',
+        $guest = User::updateOrCreate([
             'email' => 'guest@mail.com',
-            'password' => bcrypt('password'),
+        ], [
+            'name' => 'Guest',
+            'password' => Hash::make('password'),
         ]);
         $guest->assignRole('guest');
     }

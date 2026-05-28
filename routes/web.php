@@ -17,7 +17,7 @@ use App\Http\Controllers\UserController;
 */
 
 Route::get('/', function () {
-    return redirect()->route('login'); // Mengalihkan ke route login
+    return view('welcome');
 });
 
 
@@ -33,7 +33,7 @@ Route::middleware('auth')->group(function () {
 
 // Route hanya untuk Admin
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::resource('users', UserController::class);
+    Route::resource('users', UserController::class)->only(['index', 'store', 'update', 'destroy']);
 });
 
 // Route untuk Admin dan Editor
