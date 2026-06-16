@@ -30,23 +30,23 @@ class RoleSeeder extends Seeder
         ]);
         $admin->assignRole('admin');
 
-        // Buat user editor
-        $editor = User::updateOrCreate([
-            'email' => 'editor@mail.com',
-        ], [
-            'name' => 'Editor',
-            'password' => Hash::make('password'),
-        ]);
-        $editor->assignRole('editor');
+        // // Buat user editor
+        // $editor = User::updateOrCreate([
+        //     'email' => 'editor@mail.com',
+        // ], [
+        //     'name' => 'Editor',
+        //     'password' => Hash::make('password'),
+        // ]);
+        // $editor->assignRole('editor');
 
-        // Buat user guest
-        $guest = User::updateOrCreate([
-            'email' => 'guest@mail.com',
-        ], [
-            'name' => 'Guest',
-            'password' => Hash::make('password'),
-        ]);
-        $guest->assignRole('guest');
+        // // Buat user guest
+        // $guest = User::updateOrCreate([
+        //     'email' => 'guest@mail.com',
+        // ], [
+        //     'name' => 'Guest',
+        //     'password' => Hash::make('password'),
+        // ]);
+        // $guest->assignRole('guest');
     }
 
 }
