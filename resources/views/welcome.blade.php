@@ -757,11 +757,6 @@
                 <a href="#kontak">Kontak</a>
             </nav>
             <div class="nav-actions">
-                @auth
-                    <a class="button secondary" href="/dashboard">Dashboard</a>
-                @else
-                    <a class="button secondary" href="/login">Login</a>
-                @endauth
                 <a class="button primary" href="#kontak">Kontak</a>
             </div>
         </div>
