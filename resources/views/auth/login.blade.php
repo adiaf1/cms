@@ -1,12 +1,15 @@
+@php
+    $assetPath = fn (string $path): string => '/'.ltrim($path, '/');
+@endphp
 <!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="light-style layout-wide customizer-hide" dir="ltr" data-theme="theme-default" data-assets-path="{{ asset('assets/') }}/" data-template="horizontal-menu-template" data-style="light">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="light-style layout-wide customizer-hide" dir="ltr" data-theme="theme-default" data-assets-path="/assets/" data-template="horizontal-menu-template" data-style="light">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
     <title>Login - {{ config('app.name') }}</title>
     <meta name="description" content="" />
-    <link rel="icon" type="image/x-icon" href="{{ asset('assets/img/favicon/favicon.ico') }}" />
+    <link rel="icon" type="image/x-icon" href="{{ $assetPath('assets/img/favicon/favicon.ico') }}" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,15 +17,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
     <!-- Core CSS -->
-    <link rel="stylesheet" href="{{ asset('assets/vendor/css/rtl/core.css') }}" class="template-customizer-core-css" />
-    <link rel="stylesheet" href="{{ asset('assets/vendor/css/rtl/theme-default.css') }}" class="template-customizer-theme-css" />
-    <link rel="stylesheet" href="{{ asset('assets/css/demo.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/vendor/css/pages/page-auth.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/css/rtl/core.css') }}" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/css/rtl/theme-default.css') }}" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/css/demo.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/css/pages/page-auth.css') }}" />
 
-    <script src="{{ asset('assets/vendor/js/helpers.js') }}"></script>
-    <script src="{{ asset('assets/vendor/js/template-customizer.js') }}"></script>
-    <script src="{{ asset('assets/js/config.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/js/helpers.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/js/template-customizer.js') }}"></script>
+    <script src="{{ $assetPath('assets/js/config.js') }}"></script>
     <!-- SweetAlert CDN -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
@@ -35,7 +38,7 @@
         <div class="authentication-inner row m-0">
             <div class="d-none d-lg-flex col-lg-7 col-xl-8 align-items-center p-5">
                 <div class="w-100 d-flex justify-content-center">
-                    <img src="{{ asset('assets/img/illustrations/boy-with-rocket-light.png') }}" class="img-fluid" alt="Login image" width="700" />
+                    <img src="{{ $assetPath('assets/img/illustrations/boy-with-rocket-light.png') }}" class="img-fluid" alt="Login image" width="700" />
                 </div>
             </div>
              <!-- Sweetalert untuk notifikasi -->
@@ -66,7 +69,7 @@
                     <h4 class="mb-1">Selamat Datang di {{ config('app.name') }}! 👋</h4>
                     <p class="mb-6">Silahkan masuk kedalam sistem</p>
 
-                    <form class="mb-6" action="{{ route('login') }}" method="POST">
+                    <form class="mb-6" action="/login" method="POST">
                         @csrf
                         <div class="mb-6">
                             <label for="email" class="form-label">Email / Username</label>
@@ -100,16 +103,16 @@
         </div>
     </div>
 
-    <script src="{{ asset('assets/vendor/libs/jquery/jquery.js') }}"></script>
-    <script src="{{ asset('assets/vendor/libs/popper/popper.js') }}"></script>
-    <script src="{{ asset('assets/vendor/js/bootstrap.js') }}"></script>
-    <script src="{{ asset('assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js') }}"></script>
-    <script src="{{ asset('assets/vendor/js/menu.js') }}"></script>
-    <script src="{{ asset('assets/vendor/libs/@form-validation/popular.js') }}"></script>
-    <script src="{{ asset('assets/vendor/libs/@form-validation/bootstrap5.js') }}"></script>
-    <script src="{{ asset('assets/vendor/libs/@form-validation/auto-focus.js') }}"></script>
-    <script src="{{ asset('assets/js/main.js') }}"></script>
-    <script src="{{ asset('assets/js/pages-auth.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/jquery/jquery.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/popper/popper.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/js/bootstrap.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/js/menu.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/@form-validation/popular.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/@form-validation/bootstrap5.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/@form-validation/auto-focus.js') }}"></script>
+    <script src="{{ $assetPath('assets/js/main.js') }}"></script>
+    <script src="{{ $assetPath('assets/js/pages-auth.js') }}"></script>
 </body>
 
 </html>

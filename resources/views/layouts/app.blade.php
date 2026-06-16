@@ -1,7 +1,10 @@
+@php
+    $assetPath = fn (string $path): string => '/'.ltrim($path, '/');
+@endphp
 <!doctype html>
 
 <html lang="en" class="layout-navbar-fixed layout-menu-fixed layout-compact" dir="ltr" data-skin="default"
-    data-assets-path="../../assets/" data-template="horizontal-menu-template" data-bs-theme="light">
+    data-assets-path="/assets/" data-template="horizontal-menu-template" data-bs-theme="light">
 
 <head>
     <meta charset="utf-8" />
@@ -13,7 +16,7 @@
     <meta name="description" content="" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="{{ asset('assets/img/favicon/favicon.ico') }}" />
+    <link rel="icon" type="image/x-icon" href="{{ $assetPath('assets/img/favicon/favicon.ico') }}" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,48 +25,48 @@
         href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
         rel="stylesheet" />
 
-    <link rel="stylesheet" href="{{ asset('assets/vendor/fonts/iconify-icons.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/fonts/iconify-icons.css') }}" />
 
     <!-- Core CSS -->
     <!-- build:css assets/vendor/css/theme.css  -->
 
-    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/pickr/pickr-themes.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/libs/pickr/pickr-themes.css') }}" />
 
-    <link rel="stylesheet" href="{{ asset('assets/vendor/css/core.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/css/demo.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/css/core.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/css/demo.css') }}" />
 
     <!-- Vendors CSS -->
 
-    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css') }}" />
 
     <!-- endbuild -->
 
-    <link rel="stylesheet" href="{{ asset('assets/vendor/fonts/flag-icons.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/apex-charts/apex-charts.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/notyf/notyf.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/animate-css/animate.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/fonts/flag-icons.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/libs/apex-charts/apex-charts.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/libs/notyf/notyf.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/libs/animate-css/animate.css') }}" />
 
-    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/select2/select2.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/tagify/tagify.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/bootstrap-select/bootstrap-select.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/vendor/libs/typeahead-js/typeahead.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/libs/select2/select2.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/libs/tagify/tagify.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/libs/bootstrap-select/bootstrap-select.css') }}" />
+    <link rel="stylesheet" href="{{ $assetPath('assets/vendor/libs/typeahead-js/typeahead.css') }}" />
 
      <!-- endbuild -->
 
     <!-- Page CSS -->
 
     <!-- Helpers -->
-    <script src="{{ asset('assets/vendor/js/helpers.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/js/helpers.js') }}"></script>
     <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
 
     <!--? Template customizer: To hide customizer set displayCustomizer value false in config.js.  -->
-    <script src="{{ asset('assets/vendor/js/template-customizer.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/js/template-customizer.js') }}"></script>
 
     <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
 
-    <script src="{{ asset('assets/js/config.js') }}"></script>
+    <script src="{{ $assetPath('assets/js/config.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="{{ asset('assets/vendor/libs/tagify/tagify.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/tagify/tagify.js') }}"></script>
 
 </head>
 
@@ -76,7 +79,7 @@
             <nav class="layout-navbar navbar navbar-expand-xl align-items-center" id="layout-navbar">
                 <div class="container-xxl">
                     <div class="navbar-brand app-brand demo d-none d-xl-flex py-0 me-4">
-                        <a href="{{ url('/dashboard') }}" class="app-brand-link gap-2">
+                        <a href="/dashboard" class="app-brand-link gap-2">
                             <span class="app-brand-logo demo">
                                 <span class="text-primary">
                                     <svg width="25" viewBox="0 0 25 42" version="1.1" xmlns="http://www.w3.org/2000/svg"
@@ -281,16 +284,16 @@
                                 <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);"
                                     data-bs-toggle="dropdown">
                                     <div class="avatar avatar-online">
-                                    <img src="{{ asset('assets/img/avatars/' . (Auth::user()->profile_picture ?? 'default.png')) }}" alt="Profile Picture">
+                                    <img src="{{ $assetPath('assets/img/avatars/' . (Auth::user()->profile_picture ?? 'default.png')) }}" alt="Profile Picture">
                                     </div>
                                 </a>
                                 <ul class="dropdown-menu dropdown-menu-end">
                                     <li>
-                                        <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                                        <a class="dropdown-item" href="/profile">
                                             <div class="d-flex">
                                                 <div class="flex-shrink-0 me-3">
                                                   <div class="avatar avatar-online">
-                                                    <img src="{{ asset('assets/img/avatars/' . ($user->profile_picture ?? 'default.png')) }}" alt="" class="w-px-40 h-auto rounded-circle">
+                                                    <img src="{{ $assetPath('assets/img/avatars/' . ($user->profile_picture ?? 'default.png')) }}" alt="" class="w-px-40 h-auto rounded-circle">
                                                   </div>
                                                 </div>
                                                 <div class="flex-grow-1">
@@ -304,7 +307,7 @@
                                         <div class="dropdown-divider my-1"></div>
                                     </li>
                                     <li>
-                                        <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                                        <a class="dropdown-item" href="/profile">
                                             <i class="bx bx-user bx-md me-3"></i><span>My Profile</span>
                                         </a>
                                     </li>
@@ -337,7 +340,7 @@
                                       </script>
                                       
                                       <!-- Form untuk logout -->
-                                      <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                                      <form id="logout-form" action="/logout" method="POST" style="display: none;">
                                           @csrf
                                       </form>
                                 </ul>
@@ -361,7 +364,7 @@
                                 <!-- Dashboards -->
                                 <li
                                     class="menu-item {{ request()->is('dashboard') ? 'active' : '' }}">
-                                    <a href="{{ url('/dashboard') }}" class="menu-link">
+                                    <a href="/dashboard" class="menu-link">
                                         <i class="menu-icon tf-icons bx bx-home-smile"></i>
                                         <div data-i18n="Dashboard">Dashboard</div>
                                     </a>
@@ -382,11 +385,27 @@
                                             </a>
                                             <ul class="menu-sub">
                                                 <li class="menu-item {{ request()->is('users') ? 'active' : '' }}">
-                                                    <a href="{{ url('/users') }}" class="menu-link">
+                                                    <a href="/users" class="menu-link">
                                                         <div data-i18n="List">List</div>
                                                     </a>
                                                 </li>
                                             </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                                @endhasanyrole
+
+                                @hasanyrole('admin|editor')
+                                <li class="menu-item {{ request()->is('personal-brand*') ? 'active' : '' }}">
+                                    <a href="javascript:void(0)" class="menu-link menu-toggle">
+                                        <i class="menu-icon tf-icons bx bx-id-card"></i>
+                                        <div data-i18n="Personal Branding">Personal Branding</div>
+                                    </a>
+                                    <ul class="menu-sub">
+                                        <li class="menu-item {{ request()->is('personal-brand') ? 'active' : '' }}">
+                                            <a href="/personal-brand" class="menu-link">
+                                                <div data-i18n="Konten Landing Page">Konten Landing Page</div>
+                                            </a>
                                         </li>
                                     </ul>
                                 </li>
@@ -442,45 +461,45 @@
     <!-- Core JS -->
     <!-- build:js assets/vendor/js/theme.js  -->
 
-    <script src="{{ asset('assets/vendor/libs/jquery/jquery.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/jquery/jquery.js') }}"></script>
 
-    <script src="{{ asset('assets/vendor/libs/popper/popper.js') }}"></script>
-    <script src="{{ asset('assets/vendor/js/bootstrap.js') }}"></script>
-    <script src="{{ asset('assets/vendor/libs/@algolia/autocomplete-js.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/popper/popper.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/js/bootstrap.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/@algolia/autocomplete-js.js') }}"></script>
 
-    <script src="{{ asset('assets/vendor/libs/pickr/pickr.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/pickr/pickr.js') }}"></script>
 
-    <script src="{{ asset('assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js') }}">
+    <script src="{{ $assetPath('assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js') }}">
     </script>
 
-    <script src="{{ asset('assets/vendor/libs/hammer/hammer.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/hammer/hammer.js') }}"></script>
 
-    <script src="{{ asset('assets/vendor/libs/i18n/i18n.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/i18n/i18n.js') }}"></script>
 
-    <script src="{{ asset('assets/vendor/js/menu.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/js/menu.js') }}"></script>
 
     <!-- endbuild -->
 
     <!-- Main JS -->
 
-    <script src="{{ asset('assets/js/main.js') }}"></script>
+    <script src="{{ $assetPath('assets/js/main.js') }}"></script>
 
     <!-- Page JS -->
-    <script src="{{ asset('assets/js/dashboards-analytics.js') }}"></script>
+    <script src="{{ $assetPath('assets/js/dashboards-analytics.js') }}"></script>
 
 
     <!-- Vendors JS -->
-    <script src="{{ asset('assets/vendor/libs/select2/select2.js') }}"></script>
-    <script src="{{ asset('assets/vendor/libs/tagify/tagify.js') }}"></script>
-    <script src="{{ asset('assets/vendor/libs/bootstrap-select/bootstrap-select.js') }}"></script>
-    <script src="{{ asset('assets/vendor/libs/typeahead-js/typeahead.js') }}"></script>
-    <script src="{{ asset('assets/vendor/libs/bloodhound/bloodhound.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/select2/select2.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/tagify/tagify.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/bootstrap-select/bootstrap-select.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/typeahead-js/typeahead.js') }}"></script>
+    <script src="{{ $assetPath('assets/vendor/libs/bloodhound/bloodhound.js') }}"></script>
 
 
     <!-- Page JS -->
-    <script src="{{ asset('assets/js/forms-selects.js') }}"></script>
-    <script src="{{ asset('assets/js/forms-tagify.js') }}"></script>
-    <script src="{{ asset('assets/js/forms-typeahead.js') }}"></script>
+    <script src="{{ $assetPath('assets/js/forms-selects.js') }}"></script>
+    <script src="{{ $assetPath('assets/js/forms-tagify.js') }}"></script>
+    <script src="{{ $assetPath('assets/js/forms-typeahead.js') }}"></script>
     
 </body>
 
