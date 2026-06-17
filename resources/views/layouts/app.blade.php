@@ -1,5 +1,6 @@
 @php
     $assetPath = fn (string $path): string => '/'.ltrim($path, '/');
+    $brandName = optional(\App\Models\PersonalBrandProfile::query()->first())->brand_name ?? config('app.name', 'Laravel');
 @endphp
 <!doctype html>
 
@@ -130,7 +131,7 @@
                                     </svg>
                                 </span>
                             </span>
-                            <span class="app-brand-text demo menu-text fw-bold text-heading">Slims.V2</span>
+                            <span class="app-brand-text demo menu-text fw-bold text-heading">{{ $brandName }}</span>
                         </a>
 
                         <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-xl-none">
@@ -371,31 +372,6 @@
                                 </li>
 
                                 @hasanyrole('admin|editor')
-                                <!-- Users -->
-                                <li class="menu-item {{ request()->is('users','roles','permissions') ? 'active' : '' }}">
-                                    <a href="javascript:void(0)" class="menu-link menu-toggle">
-                                        <i class="menu-icon tf-icons bx bx-user"></i>
-                                        <div data-i18n="Manage Users">Manage users</div>
-                                    </a>
-                                    <ul class="menu-sub">
-                                        <li class="menu-item {{ request()->is('users') ? 'active' : '' }}">
-                                            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                                                <i class="menu-icon tf-icons bx bx-user"></i>
-                                                <div data-i18n="Users">Users</div>
-                                            </a>
-                                            <ul class="menu-sub">
-                                                <li class="menu-item {{ request()->is('users') ? 'active' : '' }}">
-                                                    <a href="/users" class="menu-link">
-                                                        <div data-i18n="List">List</div>
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                    </ul>
-                                </li>
-                                @endhasanyrole
-
-                                @hasanyrole('admin|editor')
                                 <li class="menu-item {{ request()->is('personal-brand*') ? 'active' : '' }}">
                                     <a href="javascript:void(0)" class="menu-link menu-toggle">
                                         <i class="menu-icon tf-icons bx bx-id-card"></i>
@@ -431,7 +407,7 @@
                                         document.write(new Date().getFullYear());
 
                                     </script>
-                                    , Slims_V2 ❤️ by
+                                    , {{ $brandName }} ❤️ by
                                     <a href="" 
                                         class="footer-link">PT. Megakarya Teknologi Nusantara</a>
                                 </div>

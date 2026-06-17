@@ -11,6 +11,7 @@ use App\Models\PersonalBrandStat;
 use App\Models\PersonalBrandTestimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Storage;
 
 class PersonalBrandController extends Controller
 {
@@ -44,7 +45,7 @@ class PersonalBrandController extends Controller
     {
         $profile = $this->profile();
 
-        $profile->update($request->validate([
+        $validated = $request->validate([
             'brand_name' => ['required', 'string', 'max:255'],
             'initials' => ['nullable', 'string', 'max:10'],
             'page_title' => ['nullable', 'string', 'max:255'],
@@ -52,8 +53,8 @@ class PersonalBrandController extends Controller
             'eyebrow' => ['nullable', 'string', 'max:255'],
             'headline' => ['required', 'string'],
             'subheadline' => ['nullable', 'string'],
-            'hero_image_path' => ['nullable', 'string', 'max:255'],
-            'hero_illustration_path' => ['nullable', 'string', 'max:255'],
+            'hero_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'hero_illustration' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'hero_note' => ['nullable', 'string', 'max:255'],
             'primary_cta_label' => ['nullable', 'string', 'max:255'],
             'primary_cta_url' => ['nullable', 'string', 'max:255'],
@@ -63,9 +64,29 @@ class PersonalBrandController extends Controller
             'contact_headline' => ['nullable', 'string'],
             'contact_description' => ['nullable', 'string'],
             'contact_email' => ['nullable', 'email', 'max:255'],
+        ]);
+
+        $profile->update(array_merge($validated, [
+            'hero_image_path' => $this->storeUploadedImage($request, 'hero_image', $profile->hero_image_path),
+            'hero_illustration_path' => $this->storeUploadedImage($request, 'hero_illustration', $profile->hero_illustration_path),
         ]));
 
         return back()->with('success', 'Profil personal branding berhasil diperbarui.');
+    }
+
+    private function storeUploadedImage(Request $request, string $field, ?string $existingPath = null): ?string
+    {
+        if (! $request->hasFile($field)) {
+            return $existingPath;
+        }
+
+        $path = $request->file($field)->store('personal-brand', 'public');
+
+        if ($existingPath && Storage::disk('public')->exists($existingPath)) {
+            Storage::disk('public')->delete($existingPath);
+        }
+
+        return $path;
     }
 
     public function storeStat(Request $request)

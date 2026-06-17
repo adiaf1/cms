@@ -1,5 +1,6 @@
 @php
     $assetPath = fn (string $path): string => '/'.ltrim($path, '/');
+    $brandName = optional(\App\Models\PersonalBrandProfile::query()->first())->brand_name ?? config('app.name');
 @endphp
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="light-style layout-wide customizer-hide" dir="ltr" data-theme="theme-default" data-assets-path="/assets/" data-template="horizontal-menu-template" data-style="light">
@@ -7,7 +8,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title>Login - {{ config('app.name') }}</title>
+    <title>Login - {{ $brandName }}</title>
     <meta name="description" content="" />
     <link rel="icon" type="image/x-icon" href="{{ $assetPath('assets/img/favicon/favicon.ico') }}" />
 
@@ -33,7 +34,7 @@
 <body>
     <div class="authentication-wrapper authentication-cover">
         <a href="index.html" class="app-brand auth-cover-brand gap-2">
-            <span class="app-brand-text demo text-heading fw-bold">{{ config('app.name') }}</span>
+            <span class="app-brand-text demo text-heading fw-bold">{{ $brandName }}</span>
         </a>
         <div class="authentication-inner row m-0">
             <div class="d-none d-lg-flex col-lg-7 col-xl-8 align-items-center p-5">
@@ -66,7 +67,7 @@
 
             <div class="d-flex col-12 col-lg-5 col-xl-4 align-items-center authentication-bg p-sm-12 p-6">
                 <div class="w-px-400 mx-auto mt-12 pt-5">
-                    <h4 class="mb-1">Selamat Datang di {{ config('app.name') }}! 👋</h4>
+                    <h4 class="mb-1">Selamat Datang di {{ $brandName }}! 👋</h4>
                     <p class="mb-6">Silahkan masuk kedalam sistem</p>
 
                     <form class="mb-6" action="/login" method="POST">

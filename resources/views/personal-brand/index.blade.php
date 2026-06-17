@@ -5,6 +5,25 @@
     $sectionCard = function ($title, $subtitle = null) {
         return '<div class="card-header d-flex flex-column flex-md-row justify-content-between gap-2"><div><h5 class="mb-1">'.$title.'</h5>'.($subtitle ? '<p class="mb-0 text-muted">'.$subtitle.'</p>' : '').'</div></div>';
     };
+
+    $resolveImageUrl = function (?string $path, string $fallback): string {
+        if ($path && preg_match('/^https?:\/\//i', $path)) {
+            return $path;
+        }
+
+        if ($path && Storage::disk('public')->exists($path)) {
+            return Storage::disk('public')->url($path);
+        }
+
+        if ($path && file_exists(public_path($path))) {
+            return asset($path);
+        }
+
+        return asset($fallback);
+    };
+
+    $heroImagePreview = $resolveImageUrl($profile->hero_image_path, 'assets/img/pages/profile-banner.png');
+    $heroIllustrationPreview = $resolveImageUrl($profile->hero_illustration_path, 'assets/img/illustrations/man-with-laptop.png');
 @endphp
 
 <div class="container-xxl flex-grow-1 container-p-y">
@@ -33,7 +52,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('personal-brand.profile.update') }}" class="card mb-4">
+    <form method="POST" action="{{ route('personal-brand.profile.update') }}" enctype="multipart/form-data" class="card mb-4">
         @csrf
         @method('PUT')
         {!! $sectionCard('Profil Utama', 'Konten hero, CTA, gambar, dan kontak utama.') !!}
@@ -68,12 +87,20 @@
                     <textarea name="subheadline" class="form-control" rows="3">{{ old('subheadline', $profile->subheadline) }}</textarea>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label">Hero Background Path</label>
-                    <input type="text" name="hero_image_path" class="form-control" value="{{ old('hero_image_path', $profile->hero_image_path) }}">
+                    <label class="form-label">Hero Background</label>
+                    <input type="file" name="hero_image" class="form-control" accept="image/*">
+                    <div class="mt-2">
+                        <img src="{{ $heroImagePreview }}" alt="Hero background preview" class="img-fluid rounded border" style="max-height: 140px; object-fit: cover;">
+                    </div>
+                    <small class="text-muted">Biarkan kosong untuk tetap memakai gambar saat ini.</small>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label">Hero Illustration Path</label>
-                    <input type="text" name="hero_illustration_path" class="form-control" value="{{ old('hero_illustration_path', $profile->hero_illustration_path) }}">
+                    <label class="form-label">Hero Illustration</label>
+                    <input type="file" name="hero_illustration" class="form-control" accept="image/*">
+                    <div class="mt-2">
+                        <img src="{{ $heroIllustrationPreview }}" alt="Hero illustration preview" class="img-fluid rounded border" style="max-height: 140px; object-fit: cover;">
+                    </div>
+                    <small class="text-muted">Biarkan kosong untuk tetap memakai gambar saat ini.</small>
                 </div>
                 <div class="col-md-4">
                     <label class="form-label">Hero Note</label>
